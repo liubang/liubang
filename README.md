@@ -24,5 +24,5 @@ My work is centered on large-scale systems, and I am particularly interested in 
 - Blog: <https://blog.liubang.cc/>
 
 ## Stats
-![Stats](./profile/stats.svg?v=50774429060)
-![Lang](./profile/lang.svg?v=50774429060)
+![Stats](./profile/stats.svg?v=51024788687)
+![Lang](./profile/lang.svg?v=51024788687)
