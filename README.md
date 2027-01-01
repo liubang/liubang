@@ -29,9 +29,9 @@ Most of my personal engineering projects live in a Bazel monorepo ([playground](
 ## GitHub Stats
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=89dedba0">
-    <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg?v=5c232726">
-    <img alt="GitHub Stats" src="./profile/stats-light.svg?v=5c232726" height="135">
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=6273464f">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg?v=b3dbd403">
+    <img alt="GitHub Stats" src="./profile/stats-light.svg?v=b3dbd403" height="135">
   </picture>&nbsp;&nbsp;<picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/lang-dark.svg?v=84d8119f">
     <source media="(prefers-color-scheme: light)" srcset="./profile/lang-light.svg?v=abca3746">
