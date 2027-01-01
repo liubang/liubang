@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import hashlib
 from pathlib import Path
@@ -22,15 +22,19 @@ BLOG_ARCHIVE_URL = "https://blog.liubang.cc/archives/"
 BLOG_URL = "https://blog.liubang.cc/"
 POST_PATH_PREFIX = "/posts/"
 USER_AGENT = "liubang-profile-readme-generator/1.0"
+DISPLAY_TZ = timezone(timedelta(hours=8))
 MAX_POSTS = 5
 
 
 def format_date(value: str) -> str:
     try:
-        return parsedate_to_datetime(value).strftime("%Y-%m-%d")
+        dt = parsedate_to_datetime(value)
     except (TypeError, ValueError):
         normalized = value[:-1] + "+00:00" if value.endswith("Z") else value
-        return datetime.fromisoformat(normalized).strftime("%Y-%m-%d")
+        dt = datetime.fromisoformat(normalized)
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(DISPLAY_TZ)
+    return dt.strftime("%Y-%m-%d")
 
 
 def escape_markdown_text(text: str) -> str:
@@ -120,8 +124,7 @@ Building large-scale distributed storage systems and backend infrastructure, wit
     <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v={stats_dark_version}">
     <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg?v={stats_light_version}">
     <img alt="GitHub Stats" src="./profile/stats-light.svg?v={stats_light_version}" height="135">
-  </picture>
-  <picture>
+  </picture>&nbsp;&nbsp;<picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/lang-dark.svg?v={lang_dark_version}">
     <source media="(prefers-color-scheme: light)" srcset="./profile/lang-light.svg?v={lang_light_version}">
     <img alt="Top Languages" src="./profile/lang-light.svg?v={lang_light_version}" height="135">
