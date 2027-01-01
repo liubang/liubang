@@ -1,8 +1,8 @@
 
       <svg
-        width="280"
+        width="300"
         height="135"
-        viewBox="0 0 280 135"
+        viewBox="0 0 300 135"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
@@ -59,7 +59,9 @@
     .lang-progress{
       animation: growWidthAnimation 0.6s ease-in-out forwards;
     }
+    .progress-background { fill: #ddd; }
     
+          
 
           
       /* Animations */
@@ -84,15 +86,21 @@
         </style>
 
         
+        <defs>
+          
+          
+        </defs>
+        
 
         <rect
           data-testid="card-bg"
+          class="card-bg"
           x="0.5"
           y="0.5"
           rx="4.5"
           height="99%"
           stroke="#e4e2e2"
-          width="279"
+          width="299"
           fill="#282c34"
           stroke-opacity="1"
         />
@@ -108,7 +116,7 @@
       
   
       <mask id="rect-mask">
-          <rect x="0" y="0" width="230" height="8" fill="white" rx="5"/>
+          <rect x="0" y="0" width="250" height="8" fill="white" rx="5"/>
         </mask>
         
         <rect
@@ -116,7 +124,7 @@
           data-testid="lang-progress"
           x="0"
           y="0"
-          width="85.12"
+          width="92.53"
           height="8"
           fill="#00ADD8"
         />
@@ -124,9 +132,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="85.12"
+          x="92.53"
           y="0"
-          width="71.38"
+          width="77.57"
           height="8"
           fill="#f34b7d"
         />
@@ -134,9 +142,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="156.5"
+          x="170.1"
           y="0"
-          width="51.88"
+          width="56.41"
           height="8"
           fill="#F05138"
         />
@@ -144,9 +152,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="208.38"
+          x="226.51"
           y="0"
-          width="10.9"
+          width="11.84"
           height="8"
           fill="#3178c6"
         />
@@ -154,9 +162,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="219.28"
+          x="238.35"
           y="0"
-          width="15.76"
+          width="16.259999999999998"
           height="8"
           fill="#000080"
         />
@@ -164,9 +172,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="225.04"
+          x="244.60999999999999"
           y="0"
-          width="14.96"
+          width="15.39"
           height="8"
           fill="#76d275"
         />
@@ -184,7 +192,7 @@
     <g class="stagger" style="animation-delay: 600ms">
       <circle cx="5" cy="6" r="5" fill="#f34b7d" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        C++ 31.04%
+        C++ 31.03%
       </text>
     </g>
   </g><g transform="translate(0, 50)">
@@ -212,7 +220,7 @@
     <g class="stagger" style="animation-delay: 750ms">
       <circle cx="5" cy="6" r="5" fill="#76d275" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        Starlark 2.16%
+        Starlark 2.15%
       </text>
     </g>
   </g></g>
