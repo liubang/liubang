@@ -4,19 +4,23 @@ from datetime import datetime
 from email.utils import parsedate_to_datetime
 import hashlib
 from pathlib import Path
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 
 ROOT_DIR = Path(__file__).resolve().parent
 README_PATH = ROOT_DIR / "README.md"
-STATS_SVG_PATH = ROOT_DIR / "profile" / "stats.svg"
-LANG_SVG_PATH = ROOT_DIR / "profile" / "lang.svg"
+PROFILE_DIR = ROOT_DIR / "profile"
+STATS_DARK_SVG_PATH = PROFILE_DIR / "stats-dark.svg"
+STATS_LIGHT_SVG_PATH = PROFILE_DIR / "stats-light.svg"
+LANG_DARK_SVG_PATH = PROFILE_DIR / "lang-dark.svg"
+LANG_LIGHT_SVG_PATH = PROFILE_DIR / "lang-light.svg"
 
 BLOG_RSS_URL = "https://blog.liubang.cc/index.xml"
 BLOG_ARCHIVE_URL = "https://blog.liubang.cc/archives/"
 BLOG_URL = "https://blog.liubang.cc/"
-GITHUB_URL = "https://github.com/liubang"
+POST_PATH_PREFIX = "/posts/"
 USER_AGENT = "liubang-profile-readme-generator/1.0"
 MAX_POSTS = 5
 
@@ -34,31 +38,41 @@ def escape_markdown_text(text: str) -> str:
     return collapsed.replace("[", r"\[").replace("]", r"\]")
 
 
-def parse_blog_posts(feed: str, limit: int = MAX_POSTS) -> list[dict[str, str]]:
+def parse_blog_posts(
+    feed: str, limit: int = MAX_POSTS, path_prefix: str = POST_PATH_PREFIX
+) -> list[dict[str, str]]:
     channel = ET.fromstring(feed).find("channel")
     if channel is None:
         raise ValueError("RSS feed is missing <channel> element")
 
-    posts: list[dict[str, str]] = []
+    all_posts: list[dict[str, str]] = []
     for entry in channel.findall("item"):
         title = (entry.findtext("title") or "").strip()
         url = (entry.findtext("link") or "").strip()
         pub_date = (entry.findtext("pubDate") or "").strip()
         if not (title and url and pub_date):
             continue
-        posts.append(
+        all_posts.append(
             {
                 "title": escape_markdown_text(title),
                 "url": url,
                 "published": format_date(pub_date),
             }
         )
-        if len(posts) >= limit:
-            break
 
-    if not posts:
+    if not all_posts:
         raise ValueError("No valid blog posts found in RSS feed")
-    return posts
+
+    if path_prefix:
+        filtered = [
+            post
+            for post in all_posts
+            if urlparse(post["url"]).path.startswith(path_prefix)
+        ]
+        if filtered:
+            return filtered[:limit]
+
+    return all_posts[:limit]
 
 
 def fetch_blog_posts(
@@ -77,35 +91,42 @@ def asset_version(path: Path) -> str:
 
 
 def render_readme(
-    posts: list[dict[str, str]], stats_version: str, lang_version: str
+    posts: list[dict[str, str]],
+    stats_dark_version: str,
+    stats_light_version: str,
+    lang_dark_version: str,
+    lang_light_version: str,
 ) -> str:
     post_lines = "\n".join(
-        f"- {post['published']} [{post['title']}]({post['url']})" for post in posts
+        f"- `{post['published']}` · [{post['title']}]({post['url']})" for post in posts
     )
     return f"""# Liubang
 
-Distributed Storage Engineer
+**Distributed Storage Engineer** · Beijing · [Blog]({BLOG_URL}) · [Archives]({BLOG_ARCHIVE_URL})
 
-I focus on building distributed storage systems and backend infrastructure, with an emphasis on reliability, performance, and engineering simplicity.
-My work is centered on large-scale systems, and I am particularly interested in the design and implementation of distributed storage and distributed computing platforms.
+Building large-scale distributed storage systems and backend infrastructure, with an emphasis on reliability, performance, and engineering simplicity.
 
-## About Me
-- Focus: distributed storage, distributed computing, backend infrastructure, and performance engineering
-- Primary language: C++, with Go and Java as secondary tools
-- Interests: system design, storage architecture, reliability engineering, and performance optimization
+- **Languages**: C++ (primary), Go, Java
+- **Interests**: Storage architecture, distributed computing, formal methods, performance engineering
 
-## Latest Blog Posts
+## Latest Writing
 {post_lines}
 
-[View all posts]({BLOG_ARCHIVE_URL})
+[View all posts →]({BLOG_ARCHIVE_URL})
 
-## Elsewhere
-- GitHub: <{GITHUB_URL}>
-- Blog: <{BLOG_URL}>
-
-## Stats
-![Stats](./profile/stats.svg?v={stats_version})
-![Lang](./profile/lang.svg?v={lang_version})
+## GitHub Stats
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v={stats_dark_version}">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg?v={stats_light_version}">
+    <img alt="GitHub Stats" src="./profile/stats-light.svg?v={stats_light_version}" height="135">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/lang-dark.svg?v={lang_dark_version}">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/lang-light.svg?v={lang_light_version}">
+    <img alt="Top Languages" src="./profile/lang-light.svg?v={lang_light_version}" height="135">
+  </picture>
+</p>
 """
 
 
@@ -113,8 +134,10 @@ def main() -> None:
     posts = fetch_blog_posts()
     content = render_readme(
         posts=posts,
-        stats_version=asset_version(STATS_SVG_PATH),
-        lang_version=asset_version(LANG_SVG_PATH),
+        stats_dark_version=asset_version(STATS_DARK_SVG_PATH),
+        stats_light_version=asset_version(STATS_LIGHT_SVG_PATH),
+        lang_dark_version=asset_version(LANG_DARK_SVG_PATH),
+        lang_light_version=asset_version(LANG_LIGHT_SVG_PATH),
     )
     README_PATH.write_text(content, encoding="utf-8")
 
