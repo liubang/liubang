@@ -7,6 +7,16 @@ Building large-scale distributed storage systems and backend infrastructure, wit
 - **Languages**: C++ (primary), Go, Java
 - **Interests**: Storage architecture, distributed computing, formal methods, performance engineering
 
+## Selected Projects
+Most of my personal engineering projects live in a Bazel monorepo ([playground](https://github.com/liubang/playground)):
+
+- **[LaserDB](https://github.com/algo-data-platform/LaserDB)** — Distributed key-value store in C++.
+- **[Prism](https://github.com/liubang/playground/tree/main/cpp/pl/prism)** — C++20 vectorized OLAP query engine with rule/cost optimization and Trino-compatible SQL.
+- **[SSTable](https://github.com/liubang/playground/tree/main/cpp/pl/sst)** — C++20 LSM-Tree storage engine components (block codec, bloom filter, compression, iterators).
+- **[mllm](https://github.com/liubang/playground/tree/main/cpp/pl/mllm)** — Local multimodal LLM inference engine for Apple Silicon (C++20, Metal, GGUF, brpc).
+- **[MiniSearch](https://github.com/liubang/playground/tree/main/cpp/pl/minisearch)** — Hybrid search service combining FAISS vector recall, BM25, RRF fusion, and reranking.
+- **[Loom](https://github.com/liubang/playground/tree/main/go/pl/loom)** — Coding agent with TUI/WebUI and native SwiftUI client (Go, SwiftUI, OpenTelemetry).
+
 ## Latest Writing
 - `2026-06-27` · [形式化验证与 TLA+：行为的数学建模](https://blog.liubang.cc/posts/system/2026-06-27-%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81%E4%B8%8Etlaplus/)
 - `2026-06-10` · [打造高效终端 IDE：我的 Neovim 完全配置指南](https://blog.liubang.cc/posts/app/2026-06-10-%E6%89%93%E9%80%A0%E9%AB%98%E6%95%88%E7%BB%88%E7%AB%AF-ide-neovim-%E5%AE%8C%E5%85%A8%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/)

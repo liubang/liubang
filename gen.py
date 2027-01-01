@@ -113,6 +113,16 @@ Building large-scale distributed storage systems and backend infrastructure, wit
 - **Languages**: C++ (primary), Go, Java
 - **Interests**: Storage architecture, distributed computing, formal methods, performance engineering
 
+## Selected Projects
+Most of my personal engineering projects live in a Bazel monorepo ([playground](https://github.com/liubang/playground)):
+
+- **[LaserDB](https://github.com/algo-data-platform/LaserDB)** — Distributed key-value store in C++.
+- **[Prism](https://github.com/liubang/playground/tree/main/cpp/pl/prism)** — C++20 vectorized OLAP query engine with rule/cost optimization and Trino-compatible SQL.
+- **[SSTable](https://github.com/liubang/playground/tree/main/cpp/pl/sst)** — C++20 LSM-Tree storage engine components (block codec, bloom filter, compression, iterators).
+- **[mllm](https://github.com/liubang/playground/tree/main/cpp/pl/mllm)** — Local multimodal LLM inference engine for Apple Silicon (C++20, Metal, GGUF, brpc).
+- **[MiniSearch](https://github.com/liubang/playground/tree/main/cpp/pl/minisearch)** — Hybrid search service combining FAISS vector recall, BM25, RRF fusion, and reranking.
+- **[Loom](https://github.com/liubang/playground/tree/main/go/pl/loom)** — Coding agent with TUI/WebUI and native SwiftUI client (Go, SwiftUI, OpenTelemetry).
+
 ## Latest Writing
 {post_lines}
 
