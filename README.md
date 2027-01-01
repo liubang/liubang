@@ -12,19 +12,20 @@ Building large-scale distributed storage systems and backend infrastructure, wit
 - `2026-06-10` · [打造高效终端 IDE：我的 Neovim 完全配置指南](https://blog.liubang.cc/posts/app/2026-06-10-%E6%89%93%E9%80%A0%E9%AB%98%E6%95%88%E7%BB%88%E7%AB%AF-ide-neovim-%E5%AE%8C%E5%85%A8%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97/)
 - `2025-01-01` · [BloomFilter中的数学推导](https://blog.liubang.cc/posts/storage/2025-01-01-bloomfilter%E4%B8%AD%E7%9A%84%E6%95%B0%E5%AD%A6%E6%8E%A8%E5%AF%BC/)
 - `2023-05-23` · [使用LLVM的libFuzzer进行fuzzy test](https://blog.liubang.cc/posts/cpp/2023-05-23-%E4%BD%BF%E7%94%A8llvm%E7%9A%84libfuzzer%E8%BF%9B%E8%A1%8Cfuzzy-test/)
+- `2022-11-12` · [Rust和C++: 泛型和特例化](https://blog.liubang.cc/posts/lang/2022-11-13-rust%E5%92%8Cc++%E5%AF%B9%E6%AF%94%E4%B9%8B%E6%B3%9B%E5%9E%8B%E5%92%8C%E7%89%B9%E4%BE%8B%E5%8C%96/)
 
 [View all posts →](https://blog.liubang.cc/archives/)
 
 ## GitHub Stats
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=1">
-    <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg?v=1">
-    <img alt="GitHub Stats" src="./profile/stats-light.svg?v=1" height="135">
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=d29ca001">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg?v=e2aefbd8">
+    <img alt="GitHub Stats" src="./profile/stats-light.svg?v=e2aefbd8" height="135">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/lang-dark.svg?v=1">
-    <source media="(prefers-color-scheme: light)" srcset="./profile/lang-light.svg?v=1">
-    <img alt="Top Languages" src="./profile/lang-light.svg?v=1" height="135">
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/lang-dark.svg?v=2a8267e8">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/lang-light.svg?v=51fb22f5">
+    <img alt="Top Languages" src="./profile/lang-light.svg?v=51fb22f5" height="135">
   </picture>
 </p>
