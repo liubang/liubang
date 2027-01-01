@@ -1,5 +1,12 @@
 name: Update README cards
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "gen.py"
+      - ".python-version"
+      - ".github/workflows/main.yml"
   schedule:
     - cron: "23 3 * * *"
   workflow_dispatch:
@@ -10,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -64,5 +72,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Update README cards"
+          git commit -m "Update README cards [skip ci]"
           git push
