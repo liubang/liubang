@@ -29,12 +29,12 @@ Most of my personal engineering projects live in a Bazel monorepo ([playground](
 ## GitHub Stats
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=6273464f">
-    <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg?v=b3dbd403">
-    <img alt="GitHub Stats" src="./profile/stats-light.svg?v=b3dbd403" height="135">
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=66a78010">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg?v=3470e487">
+    <img alt="GitHub Stats" src="./profile/stats-light.svg?v=3470e487" height="135">
   </picture>&nbsp;&nbsp;<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/lang-dark.svg?v=84d8119f">
-    <source media="(prefers-color-scheme: light)" srcset="./profile/lang-light.svg?v=abca3746">
-    <img alt="Top Languages" src="./profile/lang-light.svg?v=abca3746" height="135">
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/lang-dark.svg?v=62b31433">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/lang-light.svg?v=0cbd43da">
+    <img alt="Top Languages" src="./profile/lang-light.svg?v=0cbd43da" height="135">
   </picture>
 </p>
